@@ -1752,3 +1752,274 @@ footer {
     grid-template-columns: 95px 1fr;
   }
 }
+
+/* ========================================
+   FAKE INTERNET EXPLORER SHELL
+======================================== */
+
+body {
+  background: #6d89a8;
+  padding: 22px;
+}
+
+/* MAIN BROWSER WINDOW */
+
+.browser-shell {
+  width: min(1650px, 100%);
+  margin: 0 auto;
+
+  border: 2px solid #111;
+
+  background: #d4d0c8;
+
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
+
+  overflow: hidden;
+}
+
+/* =========================
+   TITLE BAR
+========================= */
+
+.browser-titlebar {
+  min-height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-left: 8px;
+
+  background: linear-gradient(90deg, #003399, #2c74d7);
+
+  color: white;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.browser-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-window-buttons {
+  display: flex;
+  height: 100%;
+}
+
+.browser-window-buttons button {
+  width: 31px;
+  height: 27px;
+
+  margin-right: 2px;
+
+  border: 2px outset #ffffff;
+
+  background: #d4d0c8;
+
+  color: #111;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  cursor: default;
+}
+
+/* =========================
+   MENU BAR
+========================= */
+
+.browser-menu {
+  display: flex;
+  gap: 20px;
+
+  padding: 6px 10px;
+
+  border-bottom: 1px solid #999;
+
+  background: #d4d0c8;
+
+  font-size: 12px;
+}
+
+.browser-menu span {
+  cursor: default;
+}
+
+.browser-menu span::first-letter {
+  text-decoration: underline;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 7px;
+
+  background: #d4d0c8;
+
+  border-bottom: 2px groove #fff;
+}
+
+.browser-toolbar > button {
+  width: 34px;
+  height: 30px;
+
+  border: 2px outset #fff;
+
+  background: #d4d0c8;
+
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: default;
+}
+
+/* =========================
+   ADDRESS BAR
+========================= */
+
+.address-bar {
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+
+  margin-left: 8px;
+}
+
+.address-bar > span {
+  font-size: 11px;
+}
+
+.address-input {
+  min-height: 27px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 3px 8px;
+
+  background: white;
+
+  border: 2px inset #d4d0c8;
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+
+  color: #111;
+}
+
+.go-button {
+  min-height: 27px;
+
+  border: 2px outset #fff;
+
+  background: #d4d0c8;
+
+  padding-inline: 12px;
+
+  font-size: 11px;
+}
+
+/* =========================
+   ACTUAL WEBSITE AREA
+========================= */
+
+.browser-page {
+  position: relative;
+
+  background: white;
+
+  min-height: 700px;
+
+  overflow: hidden;
+}
+
+/* remove outer spacing inside fake browser */
+
+.browser-page .retro-header {
+  margin: 0;
+}
+
+.browser-page .profile-page {
+  margin: 0;
+}
+
+/* =========================
+   BROWSER STATUS BAR
+========================= */
+
+.browser-statusbar {
+  min-height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 3px 8px;
+
+  border-top: 2px groove #fff;
+
+  background: #d4d0c8;
+
+  font-size: 10px;
+  color: #333;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 760px) {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .browser-shell {
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .browser-titlebar {
+    min-height: 30px;
+  }
+
+  .browser-menu {
+    gap: 12px;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+  }
+
+  .browser-toolbar > button:nth-child(2),
+  .browser-toolbar > button:nth-child(3),
+  .browser-toolbar > button:nth-child(4) {
+    display: none;
+  }
+
+  .address-bar {
+    margin-left: 0;
+  }
+
+  .address-bar > span {
+    display: none;
+  }
+
+  .go-button {
+    display: none;
+  }
+}
